@@ -3,28 +3,6 @@
   padding-bottom: 70px;
 }
 
-/* En-tête */
-header {
-  background: var(--color-white);
-  padding: 12px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-header h1 {
-  color: var(--color-primary);
-  font-size: 24px;
-}
-header button,
-header a {
-  background: var(--color-primary);
-  color: var(--color-white);
-  border: none;
-  padding: 8px 12px;
-  border-radius: 6px;
-  text-decoration: none;
-}
-
 /* Recherche */
 .recherche {
   display: flex;
@@ -100,25 +78,7 @@ header a {
   color: var(--color-text-muted);
 }
 
-/* Menu du bas */
-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: var(--color-white);
-  display: flex;
-  justify-content: space-around;
-  padding: 12px;
-  border-top: 1px solid var(--color-border);
-}
-nav button {
-  background: none;
-  border: none;
-  font-size: 15px;
-}
 /* Le contenu reste centré et pas trop large sur grand écran */
-header,
 .recherche,
 .categories,
 .produits {

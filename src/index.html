@@ -4,13 +4,35 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Duka</title>
-    <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="./pages/home/home.css" />
+    <link rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <header>
-      <h1>Duka</h1>
-      <a href="./pages/sign-in/sign-in.html">Se connecter</a>
+  <body class="p-4">
+    <header class="max-w-275 mb-5 mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <img
+          src="../public/icons/Duka icone.svg"
+          alt="Logo Duka"
+          class="w-12 h-12"
+        />
+        <h1 class="text-2xl font-bold">Duka</h1>
+      </div>
+
+      <nav class="">
+        <ul class="flex items-center gap-8">
+          <li class="text-xl font-medium"><a href="#">Accueil</a></li>
+          <li class="text-xl font-medium"><a href="#">Boutiques</a></li>
+          <li class="text-xl font-medium"><a href="#">Apropos</a></li>
+        </ul>
+      </nav>
+
+      <div class="">
+        <a
+          class="font-medium text-lg px-4 py-2.5 rounded-lg bg-(--color-primary) text-white"
+          href="./pages/sign-in/sign-in.html"
+          >Se connecter</a
+        >
+      </div>
     </header>
 
     <div class="recherche">
@@ -38,12 +60,6 @@
     </div>
 
     <div class="produits" id="listeProduits"></div>
-
-    <nav>
-      <button>Accueil</button>
-      <button>Carte</button>
-      <button>Vendre</button>
-    </nav>
 
     <script src="./pages/home/home.js"></script>
   </body>
