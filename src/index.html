@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body class="p-4">
-    <header class="max-w-275 mb-5 mx-auto flex justify-between items-center">
+    <header class="max-w-275 mx-auto flex justify-between items-center">
       <div class="flex items-center gap-2">
         <img
           src="../public/icons/Duka icone.svg"
@@ -35,20 +35,25 @@
       </div>
     </header>
 
-    <div class="recherche">
+    <section class="flex gap-4 items-center max-w-275 mt-10 mb-5 mx-auto">
       <input
+        class="focus:outline-3 focus:border focus:border-(--color-primary) focus:outline-(--color-primary)/50 shadow-md flex-1 px-4 py-2.5 rounded-full bg-white"
         type="text"
         id="champRecherche"
         placeholder="Que cherchez-vous ?"
       />
-      <select id="choixQuartier">
+
+      <select
+        class="focus:outline-3 focus:border-(--color-primary) focus:outline-(--color-primary)/50 text-gray-600 font-medium px-4 py-2.5 border border-gray-300 rounded-xl"
+        id="choixQuartier"
+      >
         <option value="">Tous les quartiers</option>
         <option>Nyalukemba</option>
         <option>Ibanda</option>
         <option>Kadutu</option>
         <option>Bagira</option>
       </select>
-    </div>
+    </section>
 
     <div class="categories" id="categories">
       <button class="actif">Tout</button>
