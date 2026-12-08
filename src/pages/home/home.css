@@ -1,0 +1,147 @@
+﻿body {
+  background: var(--color-page);
+  padding-bottom: 70px;
+}
+
+/* En-tête */
+header {
+  background: var(--color-white);
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header h1 {
+  color: var(--color-primary);
+  font-size: 24px;
+}
+header button,
+header a {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+/* Recherche */
+.recherche {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: var(--color-white);
+}
+.recherche input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--color-border-input);
+  border-radius: 6px;
+}
+.recherche select {
+  padding: 10px;
+  border: 1px solid var(--color-border-input);
+  border-radius: 6px;
+}
+
+/* Catégories */
+.categories {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px;
+}
+.categories button {
+  white-space: nowrap;
+  padding: 8px 14px;
+  border: 1px solid var(--color-primary);
+  background: var(--color-white);
+  color: var(--color-primary);
+  border-radius: 20px;
+}
+.categories button.actif {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+/* Liste des produits */
+.produits {
+  background: var(--color-white);
+  margin: 16px auto;
+  padding: 16px;
+  border-radius: 8px;
+  max-width: 480px;
+}
+
+.produit {
+  background: var(--color-white);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.produit .photo {
+  height: 110px;
+  background: var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-faint);
+}
+.produit .infos {
+  padding: 8px;
+}
+.produits {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+  padding: 12px;
+}
+.produit .quartier {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* Menu du bas */
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--color-white);
+  display: flex;
+  justify-content: space-around;
+  padding: 12px;
+  border-top: 1px solid var(--color-border);
+}
+nav button {
+  background: none;
+  border: none;
+  font-size: 15px;
+}
+/* Le contenu reste centré et pas trop large sur grand écran */
+header,
+.recherche,
+.categories,
+.produits {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Le menu du bas suit la même largeur */
+nav {
+  justify-content: center;
+  gap: 40px;
+}
+
+/* Sur grand écran, les photos sont plus hautes et la recherche plus confortable */
+@media (min-width: 768px) {
+  .produit .photo {
+    height: 160px;
+  }
+  header h1 {
+    font-size: 30px;
+  }
+  .recherche input {
+    font-size: 16px;
+  }
+}
