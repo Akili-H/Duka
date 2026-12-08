@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Duka - Tableau de bord</title>
+    <link rel="stylesheet" href="style/tableauVendeur.css" />
+  </head>
+  <body>
+    <header>
+      <div class="entete">
+        <h1>Duka</h1>
+        <button onclick="deconnecter()">Déconnexion</button>
+      </div>
+      <div class="bienvenue">
+        <h2 id="titreBienvenue">Bonjour</h2>
+        <p id="sousTitre"></p>
+      </div>
+    </header>
+
+    <main>
+      <div class="chiffres">
+        <div class="chiffre">
+          <div class="nombre" id="nbEnLigne">0</div>
+          <div class="texte">En ligne</div>
+        </div>
+        <div class="chiffre">
+          <div class="nombre" id="nbVendus">0</div>
+          <div class="texte">Vendus</div>
+        </div>
+        <div class="chiffre">
+          <div class="nombre" id="nbTotal">0</div>
+          <div class="texte">Au total</div>
+        </div>
+      </div>
+
+      <button class="gros-bouton" onclick="ouvrirFormulaire()">
+        + Ajouter un produit
+      </button>
+
+      <h3>Mes produits</h3>
+      <div class="liste" id="listeProduits"></div>
+
+      <h3>Ma boutique</h3>
+      <div class="carte">
+        <label>Nom de la boutique</label>
+        <input type="text" id="boutiqueNom" />
+        <label>Quartier</label>
+        <input type="text" id="boutiqueQuartier" />
+        <label>Adresse et repère connu</label>
+        <input type="text" id="boutiqueAdresse" />
+        <button class="bouton" onclick="enregistrerBoutique()">
+          Enregistrer ma boutique
+        </button>
+        <p class="message" id="messageBoutique"></p>
+      </div>
+    </main>
+
+    <!-- Fenêtre pour ajouter ou modifier un produit -->
+    <div class="fond" id="fond">
+      <div class="fenetre">
+        <h3 id="titreFormulaire" style="margin-top: 0">Ajouter un produit</h3>
+
+        <label>Photo</label>
+        <input type="file" id="champPhoto" accept="image/*" />
+        <img class="apercu" id="apercu" alt="Aperçu" />
+
+        <label>Nom du produit</label>
+        <input type="text" id="champNom" />
+
+        <label>Prix (ex. 15 $)</label>
+        <input type="text" id="champPrix" />
+
+        <label>Catégorie</label>
+        <select id="champCategorie">
+          <option>Habits</option>
+          <option>Souliers</option>
+          <option>Téléphones</option>
+          <option>Maisons</option>
+          <option>Services</option>
+          <option>Autres</option>
+        </select>
+
+        <label>Description</label>
+        <textarea id="champDescription"></textarea>
+
+        <button class="bouton" onclick="enregistrerProduit()">
+          Enregistrer
+        </button>
+        <button class="bouton gris" onclick="fermerFormulaire()">
+          Annuler
+        </button>
+        <p class="message" id="messageProduit"></p>
+      </div>
+    </div>
+
+    <script>
+      // ----- Qui est connecté ? -----
+      const numero =
+        localStorage.getItem("vendeurConnecte") ||
+        sessionStorage.getItem("vendeurConnecte");
+      if (!numero) {
+        window.location.href = "connexion.html";
+      }
+
+      function lireVendeurs() {
+        return JSON.parse(localStorage.getItem("vendeurs") || "[]");
+      }
+      function enregistrerVendeurs(l) {
+        localStorage.setItem("vendeurs", JSON.stringify(l));
+      }
+      function lireProduits() {
+        return JSON.parse(localStorage.getItem("produits") || "[]");
+      }
+      function enregistrerProduits(l) {
+        localStorage.setItem("produits", JSON.stringify(l));
+      }
+
+      const vendeur = lireVendeurs().find(function (v) {
+        return v.whatsapp === numero;
+      });
+      if (!vendeur) {
+        window.location.href = "connexion.html";
+      }
+
+      // ----- En-tête et boutique -----
+      function afficherEntete() {
+        document.getElementById("titreBienvenue").textContent =
+          "Bonjour " + vendeur.nom + " !";
+        document.getElementById("sousTitre").textContent =
+          (vendeur.boutique || "Ma boutique") +
+          (vendeur.quartier ? " • " + vendeur.quartier : "");
+        document.getElementById("boutiqueNom").value = vendeur.boutique || "";
+        document.getElementById("boutiqueQuartier").value =
+          vendeur.quartier || "";
+        document.getElementById("boutiqueAdresse").value =
+          vendeur.adresse || "";
+      }
+
+      function enregistrerBoutique() {
+        const liste = lireVendeurs();
+        const moi = liste.find(function (v) {
+          return v.whatsapp === numero;
+        });
+        moi.boutique = document.getElementById("boutiqueNom").value.trim();
+        moi.quartier = document.getElementById("boutiqueQuartier").value.trim();
+        moi.adresse = document.getElementById("boutiqueAdresse").value.trim();
+        enregistrerVendeurs(liste);
+        vendeur.boutique = moi.boutique;
+        vendeur.quartier = moi.quartier;
+        vendeur.adresse = moi.adresse;
+        afficherEntete();
+        const m = document.getElementById("messageBoutique");
+        m.textContent = "Boutique enregistrée.";
+        m.className = "message succes";
+      }
+
+      // ----- Liste des produits -----
+      function mesProduits() {
+        return lireProduits().filter(function (p) {
+          return p.vendeur === numero;
+        });
+      }
+
+      function echapper(texte) {
+        const d = document.createElement("div");
+        d.textContent = texte || "";
+        return d.innerHTML;
+      }
+
+      function afficherProduits() {
+        const liste = mesProduits();
+        const zone = document.getElementById("listeProduits");
+        document.getElementById("nbTotal").textContent = liste.length;
+        document.getElementById("nbVendus").textContent = liste.filter(
+          function (p) {
+            return p.vendu;
+          },
+        ).length;
+        document.getElementById("nbEnLigne").textContent = liste.filter(
+          function (p) {
+            return !p.vendu;
+          },
+        ).length;
+
+        if (liste.length === 0) {
+          zone.innerHTML =
+            '<div class="vide" style="grid-column:1/-1">Vous n\'avez encore aucun produit. Touchez "Ajouter un produit" pour commencer.</div>';
+          return;
+        }
+
+        zone.innerHTML = liste
+          .map(function (p) {
+            return (
+              '<div class="produit' +
+              (p.vendu ? " vendu" : "") +
+              '">' +
+              (p.vendu ? '<span class="badge-vendu">Vendu</span>' : "") +
+              '<div class="photo">' +
+              (p.photo
+                ? '<img src="' + p.photo + '" alt="">'
+                : "Pas de photo") +
+              "</div>" +
+              '<div class="infos">' +
+              '<div class="nom">' +
+              echapper(p.nom) +
+              "</div>" +
+              '<div class="prix">' +
+              echapper(p.prix) +
+              "</div>" +
+              '<div class="categorie">' +
+              echapper(p.categorie) +
+              "</div>" +
+              "</div>" +
+              '<div class="actions">' +
+              "<button onclick=\"modifierProduit('" +
+              p.id +
+              "')\">Modifier</button>" +
+              "<button onclick=\"basculerVendu('" +
+              p.id +
+              "')\">" +
+              (p.vendu ? "Remettre en vente" : "Vendu") +
+              "</button>" +
+              '<button class="danger" onclick="supprimerProduit(\'' +
+              p.id +
+              "')\">Supprimer</button>" +
+              "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+      }
+
+      // ----- Formulaire produit -----
+      let produitEnCours = null; // null = nouveau produit
+      let photoEnCours = "";
+
+      function ouvrirFormulaire() {
+        produitEnCours = null;
+        photoEnCours = "";
+        document.getElementById("titreFormulaire").textContent =
+          "Ajouter un produit";
+        document.getElementById("champPhoto").value = "";
+        document.getElementById("champNom").value = "";
+        document.getElementById("champPrix").value = "";
+        document.getElementById("champCategorie").selectedIndex = 0;
+        document.getElementById("champDescription").value = "";
+        document.getElementById("apercu").style.display = "none";
+        document.getElementById("messageProduit").textContent = "";
+        document.getElementById("fond").classList.add("ouvert");
+      }
+
+      function modifierProduit(id) {
+        const p = lireProduits().find(function (x) {
+          return x.id === id;
+        });
+        if (!p) return;
+        produitEnCours = id;
+        photoEnCours = p.photo || "";
+        document.getElementById("titreFormulaire").textContent =
+          "Modifier le produit";
+        document.getElementById("champPhoto").value = "";
+        document.getElementById("champNom").value = p.nom;
+        document.getElementById("champPrix").value = p.prix;
+        document.getElementById("champCategorie").value = p.categorie;
+        document.getElementById("champDescription").value = p.description || "";
+        const ap = document.getElementById("apercu");
+        if (photoEnCours) {
+          ap.src = photoEnCours;
+          ap.style.display = "block";
+        } else {
+          ap.style.display = "none";
+        }
+        document.getElementById("messageProduit").textContent = "";
+        document.getElementById("fond").classList.add("ouvert");
+      }
+
+      function fermerFormulaire() {
+        document.getElementById("fond").classList.remove("ouvert");
+      }
+
+      // Réduire la photo pour ne pas remplir la mémoire du navigateur
+      document
+        .getElementById("champPhoto")
+        .addEventListener("change", function (e) {
+          const fichier = e.target.files[0];
+          if (!fichier) return;
+          const lecteur = new FileReader();
+          lecteur.onload = function () {
+            const image = new Image();
+            image.onload = function () {
+              const max = 600;
+              const echelle = Math.min(
+                1,
+                max / Math.max(image.width, image.height),
+              );
+              const canvas = document.createElement("canvas");
+              canvas.width = image.width * echelle;
+              canvas.height = image.height * echelle;
+              canvas
+                .getContext("2d")
+                .drawImage(image, 0, 0, canvas.width, canvas.height);
+              photoEnCours = canvas.toDataURL("image/jpeg", 0.7);
+              const ap = document.getElementById("apercu");
+              ap.src = photoEnCours;
+              ap.style.display = "block";
+            };
+            image.src = lecteur.result;
+          };
+          lecteur.readAsDataURL(fichier);
+        });
+
+      function enregistrerProduit() {
+        const nom = document.getElementById("champNom").value.trim();
+        const prix = document.getElementById("champPrix").value.trim();
+        const message = document.getElementById("messageProduit");
+
+        if (!nom || !prix) {
+          message.textContent = "Le nom et le prix sont obligatoires.";
+          message.className = "message erreur";
+          return;
+        }
+
+        const produits = lireProduits();
+        const donnees = {
+          nom: nom,
+          prix: prix,
+          categorie: document.getElementById("champCategorie").value,
+          description: document.getElementById("champDescription").value.trim(),
+          photo: photoEnCours,
+        };
+
+        if (produitEnCours) {
+          const p = produits.find(function (x) {
+            return x.id === produitEnCours;
+          });
+          Object.assign(p, donnees);
+        } else {
+          produits.push(
+            Object.assign(
+              {
+                id: "p" + Date.now(),
+                vendeur: numero,
+                vendu: false,
+                date: new Date().toISOString(),
+              },
+              donnees,
+            ),
+          );
+        }
+
+        try {
+          enregistrerProduits(produits);
+        } catch (erreur) {
+          message.textContent =
+            "Mémoire pleine : supprimez d'anciens produits ou choisissez une photo plus petite.";
+          message.className = "message erreur";
+          return;
+        }
+        fermerFormulaire();
+        afficherProduits();
+      }
+
+      // ----- Actions sur un produit -----
+      function basculerVendu(id) {
+        const produits = lireProduits();
+        const p = produits.find(function (x) {
+          return x.id === id;
+        });
+        p.vendu = !p.vendu;
+        enregistrerProduits(produits);
+        afficherProduits();
+      }
+
+      function supprimerProduit(id) {
+        if (!confirm("Supprimer ce produit définitivement ?")) return;
+        enregistrerProduits(
+          lireProduits().filter(function (x) {
+            return x.id !== id;
+          }),
+        );
+        afficherProduits();
+      }
+
+      // ----- Déconnexion -----
+      function deconnecter() {
+        localStorage.removeItem("vendeurConnecte");
+        sessionStorage.removeItem("vendeurConnecte");
+        window.location.href = "connexion.html";
+      }
+
+      afficherEntete();
+      afficherProduits();
+    </script>
+  </body>
+</html>

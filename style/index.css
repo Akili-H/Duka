@@ -1,0 +1,204 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+body {
+  background: #f5f5f5;
+  padding-bottom: 70px;
+}
+
+/* En-tête */
+header {
+  background: #ffffff;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header h1 {
+  color: #e67e22;
+  font-size: 24px;
+}
+header button {
+  background: #e67e22;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+/* Recherche */
+.recherche {
+  display: flex;
+  gap: 8px;
+  padding: 12px;
+  background: #ffffff;
+}
+.recherche input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+.recherche select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* Catégories */
+.categories {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px;
+}
+.categories button {
+  white-space: nowrap;
+  padding: 8px 14px;
+  border: 1px solid #e67e22;
+  background: white;
+  color: #e67e22;
+  border-radius: 20px;
+}
+.categories button.actif {
+  background: #e67e22;
+  color: white;
+}
+
+/* Liste des produits */
+.produits {
+  background: white;
+  margin: 16px auto;
+  padding: 16px;
+  border-radius: 8px;
+  max-width: 480px;
+}
+
+.produit {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.produit .photo {
+  height: 110px;
+  background: #ddd;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+}
+.produit .infos {
+  padding: 8px;
+}
+.produits {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+  padding: 12px;
+}
+.produit .quartier {
+  font-size: 12px;
+  color: #666;
+}
+
+/* Menu du bas */
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px;
+  border-top: 1px solid #ddd;
+}
+nav button {
+  background: none;
+  border: none;
+  font-size: 15px;
+}
+/* L'en-tête suit la même largeur que la carte */
+header {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* Sur les petits écrans, la carte laisse un petit espace sur les côtés */
+@media (max-width: 520px) {
+  .carte {
+    background: white;
+    margin: 16px auto;
+    padding: 16px;
+    border-radius: 8px;
+    max-width: 480px;
+  }
+}
+
+/* Sur grand écran, un peu plus d'espace et de confort */
+@media (min-width: 768px) {
+  .carte {
+    background: white;
+    margin: 16px auto;
+    padding: 16px;
+    border-radius: 8px;
+    max-width: 480px;
+  }
+  input {
+    font-size: 16px;
+  }
+}
+/* Le contenu reste centré et pas trop large sur grand écran */
+header,
+.recherche,
+.categories,
+.produits {
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Le menu du bas suit la même largeur */
+nav {
+  justify-content: center;
+  gap: 40px;
+}
+
+/* Sur grand écran, les photos sont plus hautes et la recherche plus confortable */
+@media (min-width: 768px) {
+  .produit .photo {
+    height: 160px;
+  }
+  header h1 {
+    font-size: 30px;
+  }
+  .recherche input {
+    font-size: 16px;
+  }
+}
+/* L'en-tête suit la même largeur que la carte */
+header {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* Sur les petits écrans, la carte laisse un petit espace sur les côtés */
+@media (max-width: 520px) {
+  .carte {
+    margin: 12px;
+  }
+}
+
+/* Sur grand écran, un peu plus d'espace et de confort */
+@media (min-width: 768px) {
+  .carte {
+    padding: 24px;
+    margin-top: 40px;
+  }
+  input {
+    font-size: 16px;
+  }
+}

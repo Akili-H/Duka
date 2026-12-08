@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Duka - Boutique</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+      }
+      body {
+        background: #f4f1ee;
+        color: #2d2d2d;
+        padding-bottom: 40px;
+      }
+      .cache {
+        display: none !important;
+      }
+      header {
+        background: linear-gradient(135deg, #e67e22, #f39c12);
+        color: white;
+        padding: 14px 16px 18px;
+      }
+      .entete {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .entete a.titre {
+        color: white;
+        font-size: 26px;
+        font-weight: bold;
+        text-decoration: none;
+      }
+      .quartier-client {
+        font-size: 13px;
+        color: white;
+        margin: 0;
+      }
+      .quartier-client select {
+        padding: 6px;
+        border-radius: 8px;
+        border: none;
+        margin-left: 4px;
+      }
+      .fiche {
+        max-width: 1000px;
+        margin: 14px auto 0;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: white;
+        color: #e67e22;
+        font-size: 28px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .fiche h2 {
+        font-size: 21px;
+      }
+      .fiche p {
+        font-size: 13px;
+        margin-top: 3px;
+        opacity: 0.95;
+      }
+      .fiche a {
+        color: white;
+      }
+      .badge-verif {
+        display: inline-block;
+        font-size: 12px;
+        background: rgba(255, 255, 255, 0.25);
+        padding: 2px 10px;
+        border-radius: 12px;
+        margin-top: 4px;
+      }
+      main {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 14px;
+      }
+      h3 {
+        margin: 18px 0 10px;
+        font-size: 18px;
+      }
+      .liste {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      .produit {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        position: relative;
+      }
+      .produit .photo {
+        height: 170px;
+        background: #e5e0db;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #999;
+        overflow: hidden;
+      }
+      .produit .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .miniatures {
+        display: flex;
+        gap: 4px;
+        padding: 4px 8px 0;
+      }
+      .miniatures img {
+        width: 38px;
+        height: 38px;
+        object-fit: cover;
+        border-radius: 6px;
+        cursor: pointer;
+        border: 1px solid #ddd;
+      }
+      .infos {
+        padding: 10px;
+      }
+      .nom {
+        font-weight: bold;
+      }
+      .prix {
+        color: #e67e22;
+        font-weight: bold;
+        margin-top: 2px;
+      }
+      .categorie {
+        font-size: 12px;
+        color: #777;
+        margin-top: 2px;
+      }
+      .description {
+        font-size: 13px;
+        color: #555;
+        margin-top: 6px;
+      }
+      .badge {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        background: #f39c12;
+        color: white;
+        font-size: 12px;
+        padding: 3px 10px;
+        border-radius: 12px;
+        z-index: 2;
+      }
+      .actions {
+        display: flex;
+        gap: 6px;
+        padding: 0 10px 10px;
+      }
+      .actions button,
+      .actions a {
+        flex: 1;
+        text-align: center;
+        padding: 9px 4px;
+        border-radius: 8px;
+        font-size: 13px;
+        cursor: pointer;
+        text-decoration: none;
+        border: 1px solid #ddd;
+        background: #fafafa;
+        color: #333;
+      }
+      .actions a.wa {
+        background: #25d366;
+        border-color: #25d366;
+        color: white;
+        font-weight: bold;
+      }
+      .actions button.coeur.actif {
+        color: #c0392b;
+        border-color: #c0392b;
+      }
+      .vide,
+      .carte {
+        background: white;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        margin-bottom: 10px;
+      }
+      .vide {
+        text-align: center;
+        color: #777;
+      }
+      label {
+        display: block;
+        margin-top: 10px;
+        font-size: 14px;
+        color: #444;
+      }
+      input[type="text"],
+      select.champ,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 4px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 15px;
+      }
+      textarea {
+        min-height: 70px;
+        resize: vertical;
+      }
+      .bouton {
+        margin-top: 12px;
+        padding: 11px 16px;
+        background: #e67e22;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .bouton.gris {
+        background: #999;
+      }
+      .message {
+        margin-top: 10px;
+        font-size: 14px;
+      }
+      .succes {
+        color: #27ae60;
+      }
+      .erreur {
+        color: #c0392b;
+      }
+      .etoiles {
+        color: #f39c12;
+        letter-spacing: 2px;
+      }
+      .avis {
+        background: white;
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      }
+      .reponse {
+        background: #f4f1ee;
+        border-radius: 8px;
+        padding: 8px;
+        margin-top: 8px;
+        font-size: 13px;
+      }
+      .fond {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 16px;
+        overflow-y: auto;
+        z-index: 10;
+      }
+      .fond.ouvert {
+        display: flex;
+      }
+      .fenetre {
+        background: white;
+        border-radius: 14px;
+        padding: 18px;
+        width: 100%;
+        max-width: 460px;
+        margin-top: 20px;
+      }
+      .fil {
+        background: #f7f5f3;
+        border-radius: 12px;
+        padding: 12px;
+        max-height: 300px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 10px 0;
+        min-height: 80px;
+      }
+      .bulle {
+        max-width: 80%;
+        padding: 8px 12px;
+        border-radius: 14px;
+        font-size: 14px;
+      }
+      .bulle span {
+        display: block;
+        font-size: 10px;
+        opacity: 0.6;
+        margin-top: 2px;
+      }
+      .bulle.vendeur {
+        background: #eee;
+        align-self: flex-start;
+      }
+      .bulle.moi {
+        background: #e67e22;
+        color: white;
+        align-self: flex-end;
+      }
+      .envoi {
+        display: flex;
+        gap: 8px;
+      }
+      .envoi input {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+      }
+      .envoi .bouton {
+        margin-top: 0;
+      }
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #2d2d2d;
+        color: white;
+        padding: 12px 18px;
+        border-radius: 24px;
+        font-size: 14px;
+        z-index: 20;
+      }
+      .lien-boutique {
+        display: block;
+        background: white;
+        border-radius: 12px;
+        padding: 14px;
+        margin-bottom: 8px;
+        color: #e67e22;
+        font-weight: bold;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="entete">
+        <a class="titre" href="index.html">Duka</a>
+        <label class="quartier-client"
+          >Je suis à
+          <select id="clientQuartier">
+            <option value="">-</option>
+            <option>Nyalukemba</option>
+            <option>Ibanda</option>
+            <option>Kadutu</option>
+            <option>Bagira</option>
+            <option>Autre</option>
+          </select>
+        </label>
+      </div>
+      <div class="fiche" id="fiche"></div>
+    </header>
+
+    <main>
+      <div id="choixBoutique" class="cache"></div>
+
+      <div id="contenu">
+        <h3>Produits</h3>
+        <div class="liste" id="listeProduits"></div>
+
+        <h3>Avis des clients</h3>
+        <div class="carte">
+          <b>Laisser un avis</b>
+          <label>Votre nom</label>
+          <input type="text" id="avisNom" />
+          <label>Note</label>
+          <select class="champ" id="avisNote">
+            <option value="5">5 étoiles - Excellent</option>
+            <option value="4">4 étoiles - Très bien</option>
+            <option value="3">3 étoiles - Bien</option>
+            <option value="2">2 étoiles - Moyen</option>
+            <option value="1">1 étoile - Mauvais</option>
+          </select>
+          <label>Votre commentaire</label>
+          <textarea id="avisTexte"></textarea>
+          <button class="bouton" onclick="envoyerAvis()">
+            Publier mon avis
+          </button>
+          <p class="message" id="messageAvis"></p>
+        </div>
+        <div id="listeAvis"></div>
+      </div>
+    </main>
+
+    <!-- Fenêtre de discussion -->
+    <div class="fond" id="fondChat">
+      <div class="fenetre">
+        <h3 id="titreChat" style="margin-top: 0">Discuter</h3>
+        <div>
+          <label>Votre nom</label>
+          <input type="text" id="chatNom" />
+        </div>
+        <div class="fil" id="fil"></div>
+        <div class="envoi">
+          <input type="text" id="chatTexte" placeholder="Votre message..." />
+          <button class="bouton" onclick="envoyerMessage()">Envoyer</button>
+        </div>
+        <p class="message" id="messageChat"></p>
+        <button class="bouton gris" onclick="fermerChat()">Fermer</button>
+      </div>
+    </div>
+
+    <div class="toast cache" id="toast"></div>
+
+    <script>
+      // ----- Outils -----
+      const JOUR = 86400000;
+      function lire(cle) {
+        try {
+          return JSON.parse(localStorage.getItem(cle) || "[]");
+        } catch (e) {
+          return [];
+        }
+      }
+      function ecrire(cle, valeur) {
+        localStorage.setItem(cle, JSON.stringify(valeur));
+      }
+      function esc(t) {
+        const d = document.createElement("div");
+        d.textContent = t === null || t === undefined ? "" : t;
+        return d.innerHTML;
+      }
+      function urlSure(t) {
+        return encodeURIComponent(t).split(`'`).join("%27");
+      }
+      function chiffresSeulement(t) {
+        return String(t)
+          .split("")
+          .filter(function (c) {
+            return c >= "0" && c <= "9";
+          })
+          .join("");
+      }
+      function dateCourte(iso) {
+        const d = new Date(iso);
+        return (
+          d.toLocaleDateString("fr-FR") +
+          " " +
+          d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
+        );
+      }
+      function etoiles(n) {
+        return "★".repeat(n) + "☆".repeat(5 - n);
+      }
+      function photosDe(p) {
+        return p.photos || (p.photo ? [p.photo] : []);
+      }
+      function dateFin(p) {
+        return p.expire
+          ? new Date(p.expire)
+          : new Date(new Date(p.date || Date.now()).getTime() + 30 * JOUR);
+      }
+      function joursRestants(p) {
+        return Math.ceil((dateFin(p) - Date.now()) / JOUR);
+      }
+      function enAvant(p) {
+        return !!p.enAvant && new Date(p.enAvant) > new Date();
+      }
+
+      let toastTimer = null;
+      function toast(texte) {
+        const t = document.getElementById("toast");
+        t.textContent = texte;
+        t.classList.remove("cache");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          t.classList.add("cache");
+        }, 3000);
+      }
+
+      // ----- Le client (reconnu par cet appareil) -----
+      let clientId = localStorage.getItem("clientId");
+      if (!clientId) {
+        clientId = "c" + Date.now() + Math.floor(Math.random() * 1000);
+        localStorage.setItem("clientId", clientId);
+      }
+      function nomClient() {
+        return localStorage.getItem("clientNom") || "";
+      }
+      function quartierClient() {
+        return localStorage.getItem("clientQuartier") || "";
+      }
+
+      const selectQuartier = document.getElementById("clientQuartier");
+      selectQuartier.value = quartierClient();
+      selectQuartier.addEventListener("change", function () {
+        localStorage.setItem("clientQuartier", selectQuartier.value);
+      });
+
+      // ----- Quelle boutique ? -----
+      const params = new URLSearchParams(window.location.search);
+      const numeroV = params.get("v");
+      const vendeur = lire("vendeurs").find(function (v) {
+        return v.whatsapp === numeroV;
+      });
+
+      function evenement(type, produitId) {
+        const liste = lire("evenements");
+        liste.push({
+          vendeur: numeroV,
+          produitId: produitId,
+          type: type,
+          date: new Date().toISOString(),
+          quartier: quartierClient(),
+        });
+        ecrire("evenements", liste);
+      }
+
+      // ----- En-tête de la boutique -----
+      function notesAvis() {
+        return lire("avis")
+          .filter(function (a) {
+            return a.vendeur === numeroV;
+          })
+          .sort(function (a, b) {
+            return new Date(b.date) - new Date(a.date);
+          });
+      }
+
+      function afficherFiche() {
+        const avis = notesAvis();
+        const moyenne = avis.length
+          ? avis.reduce(function (s, a) {
+              return s + a.note;
+            }, 0) / avis.length
+          : 0;
+        const nom = vendeur.boutique || vendeur.nom;
+        const logo = vendeur.logo
+          ? `<img src='${vendeur.logo}' alt=''>`
+          : esc(nom.charAt(0).toUpperCase());
+        const lieu = [vendeur.quartier, vendeur.adresse]
+          .filter(Boolean)
+          .join(" • ");
+        const aUnPoint =
+          vendeur.lat !== "" &&
+          vendeur.lat !== undefined &&
+          vendeur.lng !== "" &&
+          vendeur.lng !== undefined;
+        const carte = aUnPoint
+          ? ` <a target='_blank' rel='noopener' href='https://www.google.com/maps?q=${Number(vendeur.lat)},${Number(vendeur.lng)}'>Voir sur la carte</a>`
+          : "";
+        document.getElementById("fiche").innerHTML =
+          `<div class='logo'>${logo}</div>
+    <div>
+      <h2>${esc(nom)}</h2>
+      ${vendeur.verification === "oui" ? `<span class='badge-verif'>✔ Vendeur vérifié</span>` : ""}
+      <p>${avis.length ? `<span class='etoiles'>${etoiles(Math.round(moyenne))}</span> ${moyenne.toFixed(1)} (${avis.length} avis)` : `Pas encore d'avis`}</p>
+      <p>${esc(lieu)}${carte}</p>
+    </div>`;
+      }
+
+      // ----- Produits -----
+      function afficherProduits() {
+        const mesFavoris = new Set(
+          lire("favoris")
+            .filter(function (f) {
+              return f.clientId === clientId;
+            })
+            .map(function (f) {
+              return f.produitId;
+            }),
+        );
+        const liste = lire("produits")
+          .filter(function (p) {
+            return p.vendeur === numeroV && !p.vendu && joursRestants(p) > 0;
+          })
+          .sort(function (a, b) {
+            return (enAvant(b) ? 1 : 0) - (enAvant(a) ? 1 : 0);
+          });
+        const zone = document.getElementById("listeProduits");
+
+        if (liste.length === 0) {
+          zone.innerHTML = `<div class='vide' style='grid-column:1/-1'>Ce vendeur n'a aucun produit en ligne pour le moment.</div>`;
+          return;
+        }
+
+        zone.innerHTML = liste
+          .map(function (p) {
+            const photos = photosDe(p);
+            const message =
+              "Bonjour, je suis intéressé par : " +
+              p.nom +
+              " (" +
+              p.prix +
+              ") sur Duka";
+            const lien =
+              "https://wa.me/" +
+              chiffresSeulement(numeroV) +
+              "?text=" +
+              urlSure(message);
+            const miniatures =
+              photos.length > 1
+                ? `<div class='miniatures'>${photos
+                    .map(function (src, i) {
+                      return `<img src='${src}' alt='' data-pid='${p.id}' data-i='${i}'>`;
+                    })
+                    .join("")}</div>`
+                : "";
+            return `<div class='produit'>
+      ${enAvant(p) ? `<span class='badge'>★ En avant</span>` : ""}
+      <div class='photo'>${photos.length ? `<img id='img-${p.id}' src='${photos[0]}' alt=''>` : "Pas de photo"}</div>
+      ${miniatures}
+      <div class='infos'>
+        <div class='nom'>${esc(p.nom)}</div>
+        <div class='prix'>${esc(p.prix)}</div>
+        <div class='categorie'>${esc(p.categorie)}</div>
+        ${p.description ? `<div class='description'>${esc(p.description)}</div>` : ""}
+      </div>
+      <div class='actions'>
+        <a class='wa' target='_blank' rel='noopener' href='${lien}' data-contact='${p.id}'>WhatsApp</a>
+        <button data-chat='${p.id}'>Discuter ici</button>
+        <button class='coeur ${mesFavoris.has(p.id) ? "actif" : ""}' data-fav='${p.id}'>${mesFavoris.has(p.id) ? "♥" : "♡"}</button>
+      </div>
+    </div>`;
+          })
+          .join("");
+
+        // Une vue est comptée une seule fois par produit et par visite
+        liste.forEach(function (p) {
+          if (!sessionStorage.getItem("vu_" + p.id)) {
+            sessionStorage.setItem("vu_" + p.id, "1");
+            evenement("vue", p.id);
+          }
+        });
+      }
+
+      document
+        .getElementById("listeProduits")
+        .addEventListener("click", function (e) {
+          const miniature = e.target.closest("img[data-pid]");
+          if (miniature) {
+            const p = lire("produits").find(function (x) {
+              return x.id === miniature.dataset.pid;
+            });
+            const grande = document.getElementById(
+              "img-" + miniature.dataset.pid,
+            );
+            if (p && grande) {
+              grande.src = photosDe(p)[Number(miniature.dataset.i)];
+            }
+            return;
+          }
+          const contact = e.target.closest("a[data-contact]");
+          if (contact) {
+            evenement("contact", contact.dataset.contact);
+            return;
+          }
+          const chat = e.target.closest("button[data-chat]");
+          if (chat) {
+            ouvrirChat(chat.dataset.chat);
+            return;
+          }
+          const fav = e.target.closest("button[data-fav]");
+          if (fav) {
+            basculerFavori(fav.dataset.fav);
+          }
+        });
+
+      function basculerFavori(produitId) {
+        const favs = lire("favoris");
+        const i = favs.findIndex(function (f) {
+          return f.produitId === produitId && f.clientId === clientId;
+        });
+        if (i >= 0) {
+          favs.splice(i, 1);
+          toast("Retiré des favoris");
+        } else {
+          favs.push({
+            produitId: produitId,
+            clientId: clientId,
+            vendeur: numeroV,
+          });
+          toast("Ajouté aux favoris");
+        }
+        ecrire("favoris", favs);
+        afficherProduits();
+      }
+
+      // ----- Chat -----
+      let produitChat = null;
+
+      function ouvrirChat(produitId) {
+        const p = lire("produits").find(function (x) {
+          return x.id === produitId;
+        });
+        if (!p) {
+          return;
+        }
+        produitChat = produitId;
+        document.getElementById("titreChat").textContent =
+          "Discuter : " + p.nom;
+        document.getElementById("chatNom").value = nomClient();
+        document.getElementById("messageChat").textContent = "";
+        afficherFil();
+        document.getElementById("fondChat").classList.add("ouvert");
+      }
+
+      function fermerChat() {
+        produitChat = null;
+        document.getElementById("fondChat").classList.remove("ouvert");
+      }
+
+      function afficherFil() {
+        if (!produitChat) {
+          return;
+        }
+        const msgs = lire("messages").filter(function (m) {
+          return (
+            m.vendeur === numeroV &&
+            m.produitId === produitChat &&
+            m.clientId === clientId
+          );
+        });
+        const fil = document.getElementById("fil");
+        fil.innerHTML =
+          msgs.length === 0
+            ? `<div style='color:#999;font-size:13px'>Écrivez votre question au vendeur. Il vous répondra ici.</div>`
+            : msgs
+                .map(function (m) {
+                  return `<div class='bulle ${m.de === "client" ? "moi" : "vendeur"}'>${esc(m.texte)}<span>${dateCourte(m.date)}</span></div>`;
+                })
+                .join("");
+        fil.scrollTop = fil.scrollHeight;
+      }
+
+      function envoyerMessage() {
+        const nom = document.getElementById("chatNom").value.trim();
+        const champ = document.getElementById("chatTexte");
+        const texte = champ.value.trim();
+        const m = document.getElementById("messageChat");
+        if (!nom) {
+          m.textContent =
+            "Tapez votre nom pour que le vendeur sache qui vous êtes.";
+          m.className = "message erreur";
+          return;
+        }
+        if (!texte) {
+          return;
+        }
+        localStorage.setItem("clientNom", nom);
+        const tous = lire("messages");
+        tous.push({
+          id: "m" + Date.now(),
+          vendeur: numeroV,
+          produitId: produitChat,
+          clientId: clientId,
+          clientNom: nom,
+          texte: texte,
+          de: "client",
+          date: new Date().toISOString(),
+          lu: false,
+        });
+        ecrire("messages", tous);
+        champ.value = "";
+        m.textContent = "";
+        afficherFil();
+      }
+
+      document
+        .getElementById("chatTexte")
+        .addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            envoyerMessage();
+          }
+        });
+
+      // Les réponses du vendeur apparaissent toutes seules
+      setInterval(afficherFil, 3000);
+      window.addEventListener("storage", function () {
+        afficherFil();
+        if (vendeur) {
+          afficherAvis();
+        }
+      });
+
+      // ----- Avis -----
+      function afficherAvis() {
+        const liste = notesAvis();
+        const zone = document.getElementById("listeAvis");
+        if (liste.length === 0) {
+          zone.innerHTML = `<div class='vide'>Aucun avis pour le moment. Soyez le premier !</div>`;
+          return;
+        }
+        zone.innerHTML = liste
+          .map(function (a) {
+            return `<div class='avis'>
+      <span class='etoiles'>${etoiles(a.note)}</span> <b>${esc(a.auteur)}</b>
+      <div style='font-size:11px;color:#999'>${dateCourte(a.date)}</div>
+      <p style='margin-top:6px'>${esc(a.texte)}</p>
+      ${a.reponse ? `<div class='reponse'><b>Réponse du vendeur :</b> ${esc(a.reponse)}</div>` : ""}
+    </div>`;
+          })
+          .join("");
+      }
+
+      function envoyerAvis() {
+        const nom = document.getElementById("avisNom").value.trim();
+        const note = Number(document.getElementById("avisNote").value);
+        const texte = document.getElementById("avisTexte").value.trim();
+        const m = document.getElementById("messageAvis");
+        if (!nom || !texte) {
+          m.textContent = "Tapez votre nom et votre commentaire.";
+          m.className = "message erreur";
+          return;
+        }
+        localStorage.setItem("clientNom", nom);
+        const tous = lire("avis");
+        const i = tous.findIndex(function (a) {
+          return a.vendeur === numeroV && a.clientId === clientId;
+        });
+        const avis = {
+          id: i >= 0 ? tous[i].id : "a" + Date.now(),
+          vendeur: numeroV,
+          clientId: clientId,
+          auteur: nom,
+          note: note,
+          texte: texte,
+          date: new Date().toISOString(),
+          reponse: i >= 0 ? tous[i].reponse : "",
+        };
+        if (i >= 0) {
+          tous[i] = avis;
+        } else {
+          tous.push(avis);
+        }
+        ecrire("avis", tous);
+        m.textContent =
+          i >= 0 ? "Votre avis a été mis à jour." : "Merci pour votre avis !";
+        m.className = "message succes";
+        document.getElementById("avisTexte").value = "";
+        afficherFiche();
+        afficherAvis();
+      }
+
+      // ----- Démarrage -----
+      if (vendeur) {
+        document.getElementById("avisNom").value = nomClient();
+        afficherFiche();
+        afficherProduits();
+        afficherAvis();
+      } else {
+        document.getElementById("contenu").classList.add("cache");
+        const zone = document.getElementById("choixBoutique");
+        zone.classList.remove("cache");
+        const vendeurs = lire("vendeurs");
+        zone.innerHTML =
+          `<h3>Choisissez une boutique</h3>` +
+          (vendeurs.length === 0
+            ? `<div class='vide'>Aucune boutique pour le moment. Créez un compte vendeur dans compte.html.</div>`
+            : vendeurs
+                .map(function (v) {
+                  return `<a class='lien-boutique' href='boutique.html?v=${urlSure(v.whatsapp)}'>${esc(v.boutique || v.nom)}${v.quartier ? " • " + esc(v.quartier) : ""}</a>`;
+                })
+                .join(""));
+      }
+    </script>
+  </body>
+</html>

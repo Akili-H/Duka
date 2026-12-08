@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Duka - Tableau de bord</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+      }
+      body {
+        background: #f4f1ee;
+        color: #2d2d2d;
+        padding-bottom: 40px;
+      }
+      .cache {
+        display: none !important;
+      }
+      header {
+        background: linear-gradient(135deg, #e67e22, #f39c12);
+        color: white;
+        padding: 16px 16px 50px;
+      }
+      .entete {
+        max-width: 1000px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .entete h1 {
+        font-size: 26px;
+      }
+      .entete a,
+      .entete button {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+        border: 1px solid white;
+        padding: 8px 12px;
+        border-radius: 20px;
+        cursor: pointer;
+        font-size: 13px;
+        text-decoration: none;
+        margin-left: 6px;
+      }
+      .bienvenue {
+        max-width: 1000px;
+        margin: 14px auto 0;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .logo {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: white;
+        color: #e67e22;
+        font-size: 26px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex-shrink: 0;
+      }
+      .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .bienvenue h2 {
+        font-size: 20px;
+      }
+      .bienvenue p {
+        font-size: 14px;
+        opacity: 0.9;
+        margin-top: 2px;
+      }
+      .badge-verif {
+        display: inline-block;
+        margin-top: 5px;
+        font-size: 12px;
+        background: rgba(255, 255, 255, 0.25);
+        padding: 2px 10px;
+        border-radius: 12px;
+      }
+      main {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 14px;
+      }
+      .chiffres {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: -44px;
+      }
+      .chiffre {
+        background: white;
+        border-radius: 12px;
+        padding: 12px 6px;
+        text-align: center;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      }
+      .chiffre .nombre {
+        font-size: 24px;
+        font-weight: bold;
+        color: #e67e22;
+      }
+      .chiffre .texte {
+        font-size: 11px;
+        color: #666;
+        margin-top: 2px;
+      }
+      .onglets {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        margin: 16px 0 6px;
+        padding-bottom: 4px;
+      }
+      .onglets button {
+        white-space: nowrap;
+        padding: 9px 14px;
+        border: 1px solid #e67e22;
+        background: white;
+        color: #e67e22;
+        border-radius: 20px;
+        font-size: 14px;
+        cursor: pointer;
+      }
+      .onglets button.actif {
+        background: #e67e22;
+        color: white;
+      }
+      .pastille {
+        background: #c0392b;
+        color: white;
+        font-size: 11px;
+        padding: 1px 7px;
+        border-radius: 10px;
+        margin-left: 4px;
+      }
+      .gros-bouton {
+        display: block;
+        width: 100%;
+        margin: 12px 0;
+        padding: 14px;
+        background: #e67e22;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 17px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 3px 8px rgba(230, 126, 34, 0.35);
+      }
+      h3 {
+        margin: 14px 0 10px;
+        font-size: 18px;
+      }
+      .liste {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 12px;
+      }
+      .produit {
+        background: white;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        position: relative;
+      }
+      .produit .photo {
+        height: 150px;
+        background: #e5e0db;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #999;
+        overflow: hidden;
+      }
+      .produit .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .produit.inactif .photo {
+        opacity: 0.45;
+      }
+      .produit .infos {
+        padding: 10px;
+      }
+      .produit .nom {
+        font-weight: bold;
+      }
+      .produit .prix {
+        color: #e67e22;
+        font-weight: bold;
+        margin-top: 2px;
+      }
+      .produit .categorie {
+        font-size: 12px;
+        color: #777;
+        margin-top: 2px;
+      }
+      .delai {
+        font-size: 12px;
+        color: #27ae60;
+        margin-top: 4px;
+      }
+      .delai.bientot {
+        color: #c0392b;
+      }
+      .badge {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        color: white;
+        font-size: 12px;
+        padding: 3px 10px;
+        border-radius: 12px;
+        z-index: 2;
+      }
+      .badge-vert {
+        background: #27ae60;
+      }
+      .badge-gris {
+        background: #7f8c8d;
+      }
+      .badge-or {
+        background: #f39c12;
+      }
+      .actions {
+        display: flex;
+        gap: 6px;
+        padding: 0 10px 10px;
+        flex-wrap: wrap;
+      }
+      .actions button {
+        flex: 1;
+        min-width: 70px;
+        padding: 7px 4px;
+        border: 1px solid #ddd;
+        background: #fafafa;
+        border-radius: 8px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .actions button.danger {
+        color: #c0392b;
+        border-color: #e6b0aa;
+      }
+      .vide {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        text-align: center;
+        color: #777;
+      }
+      .carte {
+        background: white;
+        border-radius: 12px;
+        padding: 16px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        margin-bottom: 12px;
+      }
+      label {
+        display: block;
+        margin-top: 10px;
+        font-size: 14px;
+        color: #444;
+      }
+      input[type="text"],
+      input[type="number"],
+      input[type="file"],
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 4px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 15px;
+      }
+      textarea {
+        min-height: 70px;
+        resize: vertical;
+      }
+      .bouton {
+        margin-top: 14px;
+        padding: 11px 16px;
+        background: #e67e22;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .bouton.gris {
+        background: #999;
+        margin-left: 8px;
+      }
+      .bouton.clair {
+        background: white;
+        color: #e67e22;
+        border: 1px solid #e67e22;
+      }
+      .message {
+        margin-top: 10px;
+        font-size: 14px;
+      }
+      .succes {
+        color: #27ae60;
+      }
+      .erreur {
+        color: #c0392b;
+      }
+      .aide {
+        font-size: 12px;
+        color: #777;
+        margin-top: 4px;
+      }
+      .fond {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 16px;
+        overflow-y: auto;
+        z-index: 10;
+      }
+      .fond.ouvert {
+        display: flex;
+      }
+      .fenetre {
+        background: white;
+        border-radius: 14px;
+        padding: 18px;
+        width: 100%;
+        max-width: 460px;
+        margin-top: 20px;
+      }
+      .apercus {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+      }
+      .mini {
+        position: relative;
+        width: 70px;
+        height: 70px;
+      }
+      .mini img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+      .mini button {
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        border: none;
+        background: #c0392b;
+        color: white;
+        cursor: pointer;
+      }
+      .conv {
+        background: white;
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 8px;
+        cursor: pointer;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      }
+      .conv-haut {
+        display: flex;
+        justify-content: space-between;
+      }
+      .conv-produit {
+        font-size: 12px;
+        color: #e67e22;
+        margin-top: 2px;
+      }
+      .conv-texte {
+        margin-top: 4px;
+        font-size: 14px;
+        color: #444;
+      }
+      .conv-date {
+        font-size: 11px;
+        color: #999;
+        margin-top: 4px;
+      }
+      .retour {
+        background: none;
+        border: none;
+        color: #e67e22;
+        font-size: 15px;
+        cursor: pointer;
+      }
+      .fil {
+        background: white;
+        border-radius: 12px;
+        padding: 12px;
+        max-height: 340px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 10px 0;
+      }
+      .bulle {
+        max-width: 80%;
+        padding: 8px 12px;
+        border-radius: 14px;
+        font-size: 14px;
+      }
+      .bulle span {
+        display: block;
+        font-size: 10px;
+        opacity: 0.6;
+        margin-top: 2px;
+      }
+      .bulle.lui {
+        background: #eee;
+        align-self: flex-start;
+      }
+      .bulle.moi {
+        background: #e67e22;
+        color: white;
+        align-self: flex-end;
+      }
+      .envoi {
+        display: flex;
+        gap: 8px;
+      }
+      .envoi input {
+        flex: 1;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+      }
+      .envoi .bouton {
+        margin-top: 0;
+      }
+      .avis {
+        background: white;
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      }
+      .etoiles {
+        color: #f39c12;
+        letter-spacing: 2px;
+      }
+      .reponse {
+        background: #f4f1ee;
+        border-radius: 8px;
+        padding: 8px;
+        margin-top: 8px;
+        font-size: 13px;
+      }
+      .ligne-stat {
+        margin: 8px 0;
+        font-size: 14px;
+      }
+      .barre-fond {
+        background: #eee;
+        border-radius: 6px;
+        height: 10px;
+        margin-top: 3px;
+      }
+      .barre-rempli {
+        background: #e67e22;
+        border-radius: 6px;
+        height: 10px;
+      }
+      .heures {
+        display: flex;
+        align-items: flex-end;
+        gap: 2px;
+        height: 110px;
+        margin-top: 8px;
+      }
+      .heures div {
+        flex: 1;
+        background: #e67e22;
+        border-radius: 3px 3px 0 0;
+        min-height: 2px;
+      }
+      .axe {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        color: #888;
+        margin-top: 4px;
+      }
+      .toast {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #2d2d2d;
+        color: white;
+        padding: 12px 18px;
+        border-radius: 24px;
+        font-size: 14px;
+        z-index: 20;
+        max-width: 90%;
+      }
+      @media (min-width: 768px) {
+        .chiffres {
+          grid-template-columns: repeat(6, 1fr);
+        }
+        .produit .photo {
+          height: 170px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="entete">
+        <h1>Duka</h1>
+        <div>
+          <a href="boutique.html" id="lienBoutique" target="_blank"
+            >Voir ma boutique</a
+          >
+          <button onclick="deconnecter()">Déconnexion</button>
+        </div>
+      </div>
+      <div class="bienvenue">
+        <div class="logo" id="logoEntete"></div>
+        <div>
+          <h2 id="titreBienvenue">Bonjour</h2>
+          <p id="sousTitre"></p>
+          <span class="badge-verif" id="badgeVerif"></span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="chiffres">
+        <div class="chiffre">
+          <div class="nombre" id="nbEnLigne">0</div>
+          <div class="texte">En ligne</div>
+        </div>
+        <div class="chiffre">
+          <div class="nombre" id="nbVendus">0</div>
+          <div class="texte">Vendus</div>
+        </div>
+        <div class="chiffre">
+          <div class="nombre" id="nbVues">0</div>
+          <div class="texte">Vues</div>
+        </div>
+        <div class="chiffre">
+          <div class="nombre" id="nbContacts">0</div>
+          <div class="texte">Contacts WhatsApp</div>
+        </div>
+        <div class="chiffre">
+          <div class="nombre" id="nbMessages">0</div>
+          <div class="texte">Messages non lus</div>
+        </div>
+        <div class="chiffre">
+          <div class="nombre" id="noteMoyenne">-</div>
+          <div class="texte">Note moyenne</div>
+        </div>
+      </div>
+
+      <div class="onglets" id="onglets">
+        <button data-onglet="produits" class="actif">Produits</button>
+        <button data-onglet="messages">
+          Messages <span id="pastilleMessages" class="pastille cache">0</span>
+        </button>
+        <button data-onglet="avis">Avis</button>
+        <button data-onglet="stats">Statistiques</button>
+        <button data-onglet="boutique">Ma boutique</button>
+      </div>
+
+      <section class="onglet" id="onglet-produits">
+        <button class="gros-bouton" onclick="ouvrirFormulaire()">
+          + Ajouter un produit
+        </button>
+        <div class="liste" id="listeProduits"></div>
+      </section>
+
+      <section class="onglet cache" id="onglet-messages">
+        <h3>Discussions avec les clients</h3>
+        <div id="zoneMessages"></div>
+      </section>
+
+      <section class="onglet cache" id="onglet-avis">
+        <h3>Avis des clients</h3>
+        <div id="zoneAvis"></div>
+      </section>
+
+      <section class="onglet cache" id="onglet-stats">
+        <h3>Comportement des clients</h3>
+        <div id="zoneStats"></div>
+      </section>
+
+      <section class="onglet cache" id="onglet-boutique">
+        <h3>Ma boutique</h3>
+        <div class="carte">
+          <label>Logo ou photo de profil</label>
+          <input type="file" id="champLogo" accept="image/*" />
+          <label>Nom de la boutique</label>
+          <input type="text" id="boutiqueNom" />
+          <label>Quartier</label>
+          <input type="text" id="boutiqueQuartier" />
+          <label>Adresse et repère connu (ex. près du marché)</label>
+          <input type="text" id="boutiqueAdresse" />
+          <label>Point sur la carte : latitude</label>
+          <input type="text" id="boutiqueLat" placeholder="-2.50000" />
+          <label>Point sur la carte : longitude</label>
+          <input type="text" id="boutiqueLng" placeholder="28.85000" />
+          <button
+            class="bouton clair"
+            type="button"
+            onclick="utiliserPosition()"
+          >
+            Utiliser ma position actuelle
+          </button>
+          <p class="aide">
+            Vous pouvez aussi taper les deux nombres à la main : dans Google
+            Maps, appuyez longtemps sur l'emplacement de votre boutique pour
+            voir ses coordonnées.
+          </p>
+          <button class="bouton" onclick="enregistrerBoutique()">
+            Enregistrer ma boutique
+          </button>
+          <p class="message" id="messageBoutique"></p>
+        </div>
+
+        <h3>Vendeur vérifié</h3>
+        <div class="carte">
+          <p id="texteVerification"></p>
+          <button class="bouton" onclick="demanderVerification()">
+            Demander la vérification
+          </button>
+          <button class="bouton gris" onclick="simulerValidation()">
+            Simuler la validation (test)
+          </button>
+          <p class="aide">
+            Quand Duka sera en ligne, le badge sera donné après contrôle du
+            numéro WhatsApp. Le bouton de simulation sert seulement à voir le
+            badge pendant les tests.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fenêtre pour ajouter ou modifier un produit -->
+    <div class="fond" id="fond">
+      <div class="fenetre">
+        <h3 id="titreFormulaire" style="margin-top: 0">Ajouter un produit</h3>
+
+        <label>Photos (jusqu'à 4)</label>
+        <input type="file" id="champPhotos" accept="image/*" multiple />
+        <div class="apercus" id="apercus"></div>
+
+        <label>Nom du produit</label>
+        <input type="text" id="champNom" />
+
+        <label>Prix (ex. 15 $)</label>
+        <input type="text" id="champPrix" />
+
+        <label>Catégorie</label>
+        <select id="champCategorie">
+          <option>Habits</option>
+          <option>Souliers</option>
+          <option>Téléphones</option>
+          <option>Maisons</option>
+          <option>Services</option>
+          <option>Autres</option>
+        </select>
+
+        <label>Durée de l'annonce</label>
+        <select id="champDuree">
+          <option value="15">15 jours</option>
+          <option value="30" selected>30 jours</option>
+          <option value="60">60 jours</option>
+        </select>
+        <p class="aide">
+          La durée ne change pas quand vous modifiez un produit. Utilisez
+          Renouveler pour la prolonger.
+        </p>
+
+        <label>Description</label>
+        <textarea id="champDescription"></textarea>
+
+        <button class="bouton" onclick="enregistrerProduit()">
+          Enregistrer
+        </button>
+        <button class="bouton gris" onclick="fermerFormulaire()">
+          Annuler
+        </button>
+        <p class="message" id="messageProduit"></p>
+      </div>
+    </div>
+
+    <div class="toast cache" id="toast"></div>
+
+    <script src="tableau.js"></script>
+  </body>
+</html>
