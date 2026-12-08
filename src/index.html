@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Duka</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Duka</h1>
+      <button>Se connecter</button>
+    </header>
+
+    <div class="recherche">
+      <input
+        type="text"
+        id="champRecherche"
+        placeholder="Que cherchez-vous ?"
+      />
+      <select id="choixQuartier">
+        <option value="">Tous les quartiers</option>
+        <option>Nyalukemba</option>
+        <option>Ibanda</option>
+        <option>Kadutu</option>
+        <option>Bagira</option>
+      </select>
+    </div>
+
+    <div class="categories" id="categories">
+      <button class="actif">Tout</button>
+      <button>Habits</button>
+      <button>Souliers</button>
+      <button>Téléphones</button>
+      <button>Maisons</button>
+      <button>Services</button>
+    </div>
+
+    <div class="produits" id="listeProduits"></div>
+
+    <nav>
+      <button>Accueil</button>
+      <button>Carte</button>
+      <button>Vendre</button>
+    </nav>
+
+    <script src="index.js"></script>
+  </body>
+</html>

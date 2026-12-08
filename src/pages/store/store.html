@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Duka - Boutique</title>
+    <link rel="stylesheet" href="store.css" />
+  </head>
+  <body>
+    <header>
+      <div class="entete">
+        <a class="titre" href="index.html">Duka</a>
+        <label class="quartier-client"
+          >Je suis à
+          <select id="clientQuartier">
+            <option value="">-</option>
+            <option>Nyalukemba</option>
+            <option>Ibanda</option>
+            <option>Kadutu</option>
+            <option>Bagira</option>
+            <option>Autre</option>
+          </select>
+        </label>
+      </div>
+      <div class="fiche" id="fiche"></div>
+    </header>
+
+    <main>
+      <div id="choixBoutique" class="cache"></div>
+
+      <div id="contenu">
+        <h3>Produits</h3>
+        <div class="liste" id="listeProduits"></div>
+
+        <h3>Avis des clients</h3>
+        <div class="carte">
+          <b>Laisser un avis</b>
+          <label>Votre nom</label>
+          <input type="text" id="avisNom" />
+          <label>Note</label>
+          <select class="champ" id="avisNote">
+            <option value="5">5 étoiles - Excellent</option>
+            <option value="4">4 étoiles - Très bien</option>
+            <option value="3">3 étoiles - Bien</option>
+            <option value="2">2 étoiles - Moyen</option>
+            <option value="1">1 étoile - Mauvais</option>
+          </select>
+          <label>Votre commentaire</label>
+          <textarea id="avisTexte"></textarea>
+          <button class="bouton" onclick="envoyerAvis()">
+            Publier mon avis
+          </button>
+          <p class="message" id="messageAvis"></p>
+        </div>
+        <div id="listeAvis"></div>
+      </div>
+    </main>
+
+    <!-- Fenêtre de discussion -->
+    <div class="fond" id="fondChat">
+      <div class="fenetre">
+        <h3 id="titreChat" style="margin-top: 0">Discuter</h3>
+        <div>
+          <label>Votre nom</label>
+          <input type="text" id="chatNom" />
+        </div>
+        <div class="fil" id="fil"></div>
+        <div class="envoi">
+          <input type="text" id="chatTexte" placeholder="Votre message..." />
+          <button class="bouton" onclick="envoyerMessage()">Envoyer</button>
+        </div>
+        <p class="message" id="messageChat"></p>
+        <button class="bouton gris" onclick="fermerChat()">Fermer</button>
+      </div>
+    </div>
+
+    <div class="toast cache" id="toast"></div>
+
+    <script src="store.js"></script>
+  </body>
+</html>

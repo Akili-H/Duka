@@ -1,0 +1,360 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+body {
+  background: #f4f1ee;
+  color: #2d2d2d;
+  padding-bottom: 40px;
+}
+.cache {
+  display: none !important;
+}
+header {
+  background: linear-gradient(135deg, #e67e22, #f39c12);
+  color: white;
+  padding: 14px 16px 18px;
+}
+.entete {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.entete a.titre {
+  color: white;
+  font-size: 26px;
+  font-weight: bold;
+  text-decoration: none;
+}
+.quartier-client {
+  font-size: 13px;
+  color: white;
+  margin: 0;
+}
+.quartier-client select {
+  padding: 6px;
+  border-radius: 8px;
+  border: none;
+  margin-left: 4px;
+}
+.fiche {
+  max-width: 1000px;
+  margin: 14px auto 0;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: white;
+  color: #e67e22;
+  font-size: 28px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fiche h2 {
+  font-size: 21px;
+}
+.fiche p {
+  font-size: 13px;
+  margin-top: 3px;
+  opacity: 0.95;
+}
+.fiche a {
+  color: white;
+}
+.badge-verif {
+  display: inline-block;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.25);
+  padding: 2px 10px;
+  border-radius: 12px;
+  margin-top: 4px;
+}
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 14px;
+}
+h3 {
+  margin: 18px 0 10px;
+  font-size: 18px;
+}
+.liste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.produit {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  position: relative;
+}
+.produit .photo {
+  height: 170px;
+  background: #e5e0db;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  overflow: hidden;
+}
+.produit .photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.miniatures {
+  display: flex;
+  gap: 4px;
+  padding: 4px 8px 0;
+}
+.miniatures img {
+  width: 38px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid #ddd;
+}
+.infos {
+  padding: 10px;
+}
+.nom {
+  font-weight: bold;
+}
+.prix {
+  color: #e67e22;
+  font-weight: bold;
+  margin-top: 2px;
+}
+.categorie {
+  font-size: 12px;
+  color: #777;
+  margin-top: 2px;
+}
+.description {
+  font-size: 13px;
+  color: #555;
+  margin-top: 6px;
+}
+.badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: #f39c12;
+  color: white;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  z-index: 2;
+}
+.actions {
+  display: flex;
+  gap: 6px;
+  padding: 0 10px 10px;
+}
+.actions button,
+.actions a {
+  flex: 1;
+  text-align: center;
+  padding: 9px 4px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid #ddd;
+  background: #fafafa;
+  color: #333;
+}
+.actions a.wa {
+  background: #25d366;
+  border-color: #25d366;
+  color: white;
+  font-weight: bold;
+}
+.actions button.coeur.actif {
+  color: #c0392b;
+  border-color: #c0392b;
+}
+.vide,
+.carte {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  margin-bottom: 10px;
+}
+.vide {
+  text-align: center;
+  color: #777;
+}
+label {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #444;
+}
+input[type="text"],
+select.champ,
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 4px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+textarea {
+  min-height: 70px;
+  resize: vertical;
+}
+.bouton {
+  margin-top: 12px;
+  padding: 11px 16px;
+  background: #e67e22;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.bouton.gris {
+  background: #999;
+}
+.message {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.succes {
+  color: #27ae60;
+}
+.erreur {
+  color: #c0392b;
+}
+.etoiles {
+  color: #f39c12;
+  letter-spacing: 2px;
+}
+.avis {
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.reponse {
+  background: #f4f1ee;
+  border-radius: 8px;
+  padding: 8px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+.fond {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+  z-index: 10;
+}
+.fond.ouvert {
+  display: flex;
+}
+.fenetre {
+  background: white;
+  border-radius: 14px;
+  padding: 18px;
+  width: 100%;
+  max-width: 460px;
+  margin-top: 20px;
+}
+.fil {
+  background: #f7f5f3;
+  border-radius: 12px;
+  padding: 12px;
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0;
+  min-height: 80px;
+}
+.bulle {
+  max-width: 80%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  font-size: 14px;
+}
+.bulle span {
+  display: block;
+  font-size: 10px;
+  opacity: 0.6;
+  margin-top: 2px;
+}
+.bulle.vendeur {
+  background: #eee;
+  align-self: flex-start;
+}
+.bulle.moi {
+  background: #e67e22;
+  color: white;
+  align-self: flex-end;
+}
+.envoi {
+  display: flex;
+  gap: 8px;
+}
+.envoi input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+.envoi .bouton {
+  margin-top: 0;
+}
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2d2d2d;
+  color: white;
+  padding: 12px 18px;
+  border-radius: 24px;
+  font-size: 14px;
+  z-index: 20;
+}
+.lien-boutique {
+  display: block;
+  background: white;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 8px;
+  color: #e67e22;
+  font-weight: bold;
+  text-decoration: none;
+}

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Duka - Tableau de bord</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <header>
+      <div class="entete">
+        <h1>Duka</h1>
+        <div>
+          <a href="../../store/store.html" id="lienBoutique" target="_blank"
+            >Voir ma boutique</a
+          >
+          <button onclick="deconnecter()">Déconnexion</button>
+        </div>
+      </div>
+      <div class="bienvenue">
+        <div class="logo" id="logoEntete"></div>
+        <div>
+          <h2 id="titreBienvenue">Bonjour</h2>
+          <p id="sousTitre"></p>
+          <span class="badge-verif" id="badgeVerif"></span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="chiffres">
+        <div class="chiffre">
+          <div class="nombre" id="nbEnLigne">0</div>
+          <div class="texte">En ligne</div>
+        </div>
+        <div class="chiffre">
+          <div class="nombre" id="nbVendus">0</div>
+          <div class="texte">Vendus</div>
+        </div>
+        <div class="chiffre">
+          <div class="nombre" id="nbVues">0</div>
+          <div class="texte">Vues</div>
+        </div>
+        <div class="chiffre">
+          <div class="nombre" id="nbContacts">0</div>
+          <div class="texte">Contacts WhatsApp</div>
+        </div>
+        <div class="chiffre">
+          <div class="nombre" id="nbMessages">0</div>
+          <div class="texte">Messages non lus</div>
+        </div>
+        <div class="chiffre">
+          <div class="nombre" id="noteMoyenne">-</div>
+          <div class="texte">Note moyenne</div>
+        </div>
+      </div>
+
+      <div class="onglets" id="onglets">
+        <button data-onglet="produits" class="actif">Produits</button>
+        <button data-onglet="messages">
+          Messages <span id="pastilleMessages" class="pastille cache">0</span>
+        </button>
+        <button data-onglet="avis">Avis</button>
+        <button data-onglet="stats">Statistiques</button>
+        <button data-onglet="boutique">Ma boutique</button>
+      </div>
+
+      <section class="onglet" id="onglet-produits">
+        <button class="gros-bouton" onclick="ouvrirFormulaire()">
+          + Ajouter un produit
+        </button>
+        <div class="liste" id="listeProduits"></div>
+      </section>
+
+      <section class="onglet cache" id="onglet-messages">
+        <h3>Discussions avec les clients</h3>
+        <div id="zoneMessages"></div>
+      </section>
+
+      <section class="onglet cache" id="onglet-avis">
+        <h3>Avis des clients</h3>
+        <div id="zoneAvis"></div>
+      </section>
+
+      <section class="onglet cache" id="onglet-stats">
+        <h3>Comportement des clients</h3>
+        <div id="zoneStats"></div>
+      </section>
+
+      <section class="onglet cache" id="onglet-boutique">
+        <h3>Ma boutique</h3>
+        <div class="carte">
+          <label>Logo ou photo de profil</label>
+          <input type="file" id="champLogo" accept="image/*" />
+          <label>Nom de la boutique</label>
+          <input type="text" id="boutiqueNom" />
+          <label>Quartier</label>
+          <input type="text" id="boutiqueQuartier" />
+          <label>Adresse et repère connu (ex. près du marché)</label>
+          <input type="text" id="boutiqueAdresse" />
+          <label>Point sur la carte : latitude</label>
+          <input type="text" id="boutiqueLat" placeholder="-2.50000" />
+          <label>Point sur la carte : longitude</label>
+          <input type="text" id="boutiqueLng" placeholder="28.85000" />
+          <button
+            class="bouton clair"
+            type="button"
+            onclick="utiliserPosition()"
+          >
+            Utiliser ma position actuelle
+          </button>
+          <p class="aide">
+            Vous pouvez aussi taper les deux nombres à la main : dans Google
+            Maps, appuyez longtemps sur l'emplacement de votre boutique pour
+            voir ses coordonnées.
+          </p>
+          <button class="bouton" onclick="enregistrerBoutique()">
+            Enregistrer ma boutique
+          </button>
+          <p class="message" id="messageBoutique"></p>
+        </div>
+
+        <h3>Vendeur vérifié</h3>
+        <div class="carte">
+          <p id="texteVerification"></p>
+          <button class="bouton" onclick="demanderVerification()">
+            Demander la vérification
+          </button>
+          <button class="bouton gris" onclick="simulerValidation()">
+            Simuler la validation (test)
+          </button>
+          <p class="aide">
+            Quand Duka sera en ligne, le badge sera donné après contrôle du
+            numéro WhatsApp. Le bouton de simulation sert seulement à voir le
+            badge pendant les tests.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Fenêtre pour ajouter ou modifier un produit -->
+    <div class="fond" id="fond">
+      <div class="fenetre">
+        <h3 id="titreFormulaire" style="margin-top: 0">Ajouter un produit</h3>
+
+        <label>Photos (jusqu'à 4)</label>
+        <input type="file" id="champPhotos" accept="image/*" multiple />
+        <div class="apercus" id="apercus"></div>
+
+        <label>Nom du produit</label>
+        <input type="text" id="champNom" />
+
+        <label>Prix (ex. 15 $)</label>
+        <input type="text" id="champPrix" />
+
+        <label>Catégorie</label>
+        <select id="champCategorie">
+          <option>Habits</option>
+          <option>Souliers</option>
+          <option>Téléphones</option>
+          <option>Maisons</option>
+          <option>Services</option>
+          <option>Autres</option>
+        </select>
+
+        <label>Durée de l'annonce</label>
+        <select id="champDuree">
+          <option value="15">15 jours</option>
+          <option value="30" selected>30 jours</option>
+          <option value="60">60 jours</option>
+        </select>
+        <p class="aide">
+          La durée ne change pas quand vous modifiez un produit. Utilisez
+          Renouveler pour la prolonger.
+        </p>
+
+        <label>Description</label>
+        <textarea id="champDescription"></textarea>
+
+        <button class="bouton" onclick="enregistrerProduit()">
+          Enregistrer
+        </button>
+        <button class="bouton gris" onclick="fermerFormulaire()">
+          Annuler
+        </button>
+        <p class="message" id="messageProduit"></p>
+      </div>
+    </div>
+
+    <div class="toast cache" id="toast"></div>
+
+    <script src="tableau.js"></script>
+  </body>
+</html>

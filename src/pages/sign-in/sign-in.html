@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Duka - Connexion</title>
+    <link rel="stylesheet" href="sign-in.css" />
+  </head>
+  <body>
+    <header><h1>Duka</h1></header>
+
+    <!-- Écran de connexion -->
+    <div class="carte" id="ecranConnexion">
+      <h2>Connexion vendeur</h2>
+      <p class="sous-titre">Heureux de vous revoir !</p>
+
+      <label>Numéro WhatsApp</label>
+      <input type="tel" id="conWhatsapp" placeholder="243..." />
+
+      <label>Mot de passe</label>
+      <div class="champ-mdp">
+        <input type="password" id="conMotDePasse" />
+        <button
+          type="button"
+          id="boutonAfficher"
+          onclick="afficherMotDePasse()"
+        >
+          Afficher
+        </button>
+      </div>
+
+      <div class="ligne">
+        <label
+          ><input type="checkbox" id="seSouvenir" /> Se souvenir de moi</label
+        >
+        <span class="lien" onclick="montrer('oubli')"
+          >Mot de passe oublié ?</span
+        >
+      </div>
+
+      <button class="principal" onclick="connecter()">Me connecter</button>
+      <p class="centre">
+        Pas encore de compte ?
+        <a class="lien" href="../sign-up/sign-up.html">Créer un compte</a>
+      </p>
+      <p class="message" id="messageConnexion"></p>
+    </div>
+
+    <!-- Écran mot de passe oublié -->
+    <div class="carte cache" id="ecranOubli">
+      <h2>Mot de passe oublié</h2>
+      <p class="sous-titre">
+        Confirmez vos informations pour choisir un nouveau mot de passe.
+      </p>
+
+      <label>Numéro WhatsApp</label>
+      <input type="tel" id="oubWhatsapp" />
+
+      <label>Quartier de la boutique (donné à l'inscription)</label>
+      <input type="text" id="oubQuartier" />
+
+      <label>Nouveau mot de passe</label>
+      <input type="password" id="oubNouveau" />
+
+      <button class="principal" onclick="changerMotDePasse()">
+        Changer mon mot de passe
+      </button>
+      <p class="centre">
+        <span class="lien" onclick="montrer('connexion')"
+          >Retour à la connexion</span
+        >
+      </p>
+      <p class="message" id="messageOubli"></p>
+    </div>
+    <script type="module" src="sign-in.js"></script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Duka - Compte vendeur</title>
+    <link rel="stylesheet" href="sign-up.css" />
+  </head>
+  <body>
+    <header><h1>Duka</h1></header>
+
+    <!-- Écran d'inscription -->
+    <div class="carte" id="ecranInscription">
+      <h2>Créer mon compte vendeur</h2>
+
+      <label>Nom du vendeur</label>
+      <input type="text" id="insNom" />
+
+      <label>Numéro WhatsApp (avec l'indicatif, ex. 243...)</label>
+      <input type="tel" id="insWhatsapp" />
+
+      <label>Mot de passe</label>
+      <input type="password" id="insMotDePasse" />
+
+      <label>Quartier de la boutique</label>
+      <input type="text" id="insQuartier" />
+
+      <label>Adresse et repère connu (ex. près du marché)</label>
+      <input type="text" id="insAdresse" />
+
+      <button class="principal" onclick="inscrire()">Créer mon compte</button>
+      <a
+        href="../sign-in/sign-in.html"
+        class="lien"
+        onclick="montrer('connexion')"
+        >J'ai déjà un compte</a
+      >
+      <p class="message" id="messageInscription"></p>
+    </div>
+    <script src="sign-up.js"></script>
+  </body>
+</html>
