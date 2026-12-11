@@ -26,7 +26,7 @@ compréhensible, y compris plusieurs mois ou années après le changement.
 - Suivre la forme `type(module): verbe à l’infinitif + complément`.
 - Choisir un type adapté, par exemple `feat`, `fix`, `refactor` ou `docs`.
 - Ajouter le module entre parenthèses lorsqu’il précise la portée du
-  changement, par exemple `fix(auth): Corriger la validation du numéro`.
+  changement, par exemple `fix(auth): corriger la validation du numéro`.
 - Commencer le titre par un verbe d’action à l’infinitif.
 - Limiter le titre complet à 50 caractères, espaces compris.
 - Décrire le changement concret avec des mots simples et exacts.
