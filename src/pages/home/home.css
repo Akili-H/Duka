@@ -3,7 +3,6 @@
   padding-bottom: 70px;
 }
 
-
 /* Catégories */
 .categories button.actif {
   background: var(--color-primary);
@@ -11,6 +10,7 @@
 }
 
 /* Liste des produits */
+/*
 .produits {
   background: var(--color-white);
   margin: 16px auto;
@@ -45,6 +45,7 @@
   font-size: 12px;
   color: var(--color-text-muted);
 }
+*/
 
 /* Le contenu reste centré et pas trop large sur grand écran */
 .recherche,
